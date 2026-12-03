@@ -314,6 +314,13 @@ try {
   fail(`azure-id-lib tests: ${e.message}`);
 }
 
+const { runPaletteTests } = await import("./palette.test.mjs");
+try {
+  runPaletteTests();
+} catch (e) {
+  fail(`palette tests: ${e.message}`);
+}
+
 if (warnings.length) {
   console.log("Warnings:");
   for (const w of warnings) console.log("  - " + w);

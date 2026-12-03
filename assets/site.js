@@ -1,4 +1,4 @@
-(function () {
+(function (root) {
   var CATS = ["Transform", "Security", "Time", "Data", "Design", "Dev helpers", "AI", "Focus Games"];
 
   var TOOLS = [
@@ -41,6 +41,176 @@
     { id: "games", path: "games/", name: "Games Hub", blurb: "Open the hub for every simple focus game in one place.", cat: "Focus Games" }
   ];
 
+  var SITE_PAGES = [
+    { id: "home", href: "index.html", name: "Toolkit Home", blurb: "Browse all developer tools by category.", cat: "Site" },
+    { id: "profile", href: "profile.html", name: "Profile", blurb: "Experience, skills, and education for Ramkumar Ethiraj.", cat: "Site" },
+    { id: "ai", path: "ai/", name: "AI Hub", blurb: "Overview and targets for Skillbook and Promptbook.", cat: "AI" }
+  ];
+
+  var GAMES = [
+    { id: "memory", path: "games/memory/", name: "Memory Match", blurb: "Flip cards on a 4x4 board and find matching pairs.", cat: "Focus Games" },
+    { id: "sequence", path: "games/sequence/", name: "Sequence Recall", blurb: "Watch the pads light up, then tap the pattern back.", cat: "Focus Games" },
+    { id: "numbers", path: "games/numbers/", name: "Number Slide", blurb: "Classic 15-puzzle on a 4x4 grid.", cat: "Focus Games" },
+    { id: "words", path: "games/words/", name: "Word Scramble", blurb: "Unscramble a common English word and build a streak.", cat: "Focus Games" },
+    { id: "reaction", path: "games/reaction/", name: "Reaction Tap", blurb: "Wait for gold, then tap for your best average ms.", cat: "Focus Games" },
+    { id: "order", path: "games/order/", name: "Tap Order", blurb: "Tap numbers 1-9 in order on a 3x3 grid.", cat: "Focus Games" },
+    { id: "colors", path: "games/colors/", name: "Color Clash", blurb: "Tap the ink color, not the written color word.", cat: "Focus Games" },
+    { id: "odd", path: "games/odd/", name: "Odd One Out", blurb: "Spot the one tile that differs in shape or color.", cat: "Focus Games" },
+    { id: "higher", path: "games/higher/", name: "Higher or Lower", blurb: "Guess if the next number from 1-99 is higher or lower.", cat: "Focus Games" },
+    { id: "math", path: "games/math/", name: "Quick Math", blurb: "Mental arithmetic sprint with four choices.", cat: "Focus Games" },
+    { id: "find", path: "games/find/", name: "Find Number", blurb: "Spot the target number inside a 4x4 grid.", cat: "Focus Games" },
+    { id: "pop", path: "games/pop/", name: "Pop Light", blurb: "Tap the gold cell on a 3x3 grid before it fades.", cat: "Focus Games" },
+    { id: "sum", path: "games/sum/", name: "Sum Pair", blurb: "Tap the pair of numbers that adds up to the target.", cat: "Focus Games" },
+    { id: "missing", path: "games/missing/", name: "Missing Number", blurb: "Fill the blank in a short number sequence.", cat: "Focus Games" },
+    { id: "even", path: "games/even/", name: "Even or Odd", blurb: "Decide whether a number from 1-99 is even or odd.", cat: "Focus Games" },
+    { id: "dots", path: "games/dots/", name: "Count the Dots", blurb: "Count briefly flashed dots as speed increases.", cat: "Focus Games" },
+    { id: "arrow", path: "games/arrow/", name: "Middle Arrow", blurb: "Tap the direction of the center arrow and ignore flankers.", cat: "Focus Games" },
+    { id: "same", path: "games/same/", name: "Same as Last", blurb: "Match whether each shape equals the previous shape.", cat: "Focus Games" },
+    { id: "recall", path: "games/recall/", name: "Light Recall", blurb: "Recall which grid cells flashed gold.", cat: "Focus Games" },
+    { id: "stop", path: "games/stop/", name: "Go Stop", blurb: "Tap on gold GO signals and hold still on STOP.", cat: "Focus Games" },
+    { id: "turn", path: "games/turn/", name: "Turned or Flipped", blurb: "Judge whether the probe shape is rotated or mirrored.", cat: "Focus Games" },
+    { id: "change", path: "games/change/", name: "Spot the Change", blurb: "Tap the one shape that changed after a blink.", cat: "Focus Games" },
+    { id: "more", path: "games/more/", name: "More Dots", blurb: "Pick Left, Equal, or Right for the larger dot group.", cat: "Focus Games" },
+    { id: "glow", path: "games/glow/", name: "Glow Grid", blurb: "12-level lights-out puzzle from 3x3 to 5x5.", cat: "Focus Games" },
+    { id: "echo", path: "games/echo/", name: "Echo Path", blurb: "Watch an adjacent path light up, then trace it back.", cat: "Focus Games" },
+    { id: "forge", path: "games/forge/", name: "Number Forge", blurb: "Combine tiles with + - x / to reach the target.", cat: "Focus Games" },
+    { id: "circuit", path: "games/circuit/", name: "Circuit Link", blurb: "Rotate wire tiles so every lamp links to the core.", cat: "Focus Games" },
+    { id: "lumen", path: "games/lumen/", name: "Lumen", blurb: "Steer RGB lasers with mirrors and splitters across 19 levels.", cat: "Focus Games" }
+  ];
+
+  var TOOL_KEYWORDS = {
+    transform: "json pretty minify csv curl fetch",
+    yaml: "yml config",
+    encode: "base64 url html entity escape",
+    env: "dotenv",
+    headers: "http request response cookies",
+    jwt: "json web token jwks bearer auth claims",
+    hash: "sha256 sha1 md5 checksum digest",
+    uuid: "guid v4",
+    cert: "pem ssh x509 tls ssl certificate fingerprint",
+    cidr: "ip ipv4 subnet netmask broadcast",
+    "azure-id": "arm resource group subscription",
+    time: "timezone tz utc meeting",
+    timestamp: "epoch unix ms date",
+    cron: "schedule expression",
+    md: "markdown preview pdf",
+    diff: "compare patch",
+    "json-schema": "schema infer tree",
+    regex: "regexp pattern match",
+    base: "binary hex octal decimal radix",
+    collab: "p2p webrtc share scratchpad",
+    skillbook: "copilot claude codex instructions",
+    promptbook: "copilot claude codex prompts",
+    games: "focus brain puzzle",
+    numbers: "15 puzzle tile",
+    colors: "stroop",
+    sequence: "simon",
+    glow: "lights out",
+    home: "catalog toolkit index",
+    profile: "resume bio experience",
+    ai: "copilot claude codex"
+  };
+
+  function buildPaletteCatalog() {
+    var out = [];
+    TOOLS.forEach(function (t) {
+      out.push({
+        id: t.id,
+        href: t.path,
+        name: t.name,
+        blurb: t.blurb,
+        cat: t.cat,
+        keywords: TOOL_KEYWORDS[t.id] || "",
+        kind: "tool"
+      });
+    });
+    SITE_PAGES.forEach(function (p) {
+      out.push({
+        id: p.id,
+        href: p.href || p.path,
+        name: p.name,
+        blurb: p.blurb,
+        cat: p.cat,
+        keywords: TOOL_KEYWORDS[p.id] || "",
+        kind: "page"
+      });
+    });
+    GAMES.forEach(function (g) {
+      out.push({
+        id: g.id,
+        href: g.path,
+        name: g.name,
+        blurb: g.blurb,
+        cat: g.cat,
+        keywords: TOOL_KEYWORDS[g.id] || "",
+        kind: "game"
+      });
+    });
+    return out;
+  }
+
+  function scorePaletteItem(item, tokens, fullQuery) {
+    var nameLower = item.name.toLowerCase();
+    var idLower = item.id.toLowerCase();
+    var catLower = item.cat.toLowerCase();
+    var blurbLower = item.blurb.toLowerCase();
+    var kwLower = (item.keywords || "").toLowerCase();
+    var haystack = nameLower + " " + idLower + " " + catLower + " " + blurbLower + " " + kwLower;
+
+    for (var i = 0; i < tokens.length; i++) {
+      if (haystack.indexOf(tokens[i]) === -1) return -1;
+    }
+    if (!tokens.length) return 0;
+
+    var score = 0;
+    if (idLower === fullQuery || nameLower === fullQuery) score += 1000;
+    else if (nameLower.indexOf(fullQuery) === 0) score += 500;
+    else if ((" " + nameLower).indexOf(" " + fullQuery) !== -1) score += 320;
+    else if (nameLower.indexOf(fullQuery) !== -1) score += 220;
+    else if (idLower.indexOf(fullQuery) !== -1) score += 180;
+
+    for (var j = 0; j < tokens.length; j++) {
+      var tok = tokens[j];
+      if (nameLower.indexOf(tok) !== -1) score += 40;
+      if (idLower.indexOf(tok) !== -1) score += 25;
+      if (kwLower.indexOf(tok) !== -1) score += 18;
+      if (catLower.indexOf(tok) !== -1) score += 10;
+      if (blurbLower.indexOf(tok) !== -1) score += 6;
+    }
+
+    if (item.kind === "tool" || item.kind === "page") score += 4;
+    return score;
+  }
+
+  function searchPaletteItems(items, query, limit) {
+    var normalized = String(query || "").trim().toLowerCase();
+    var tokens = normalized ? normalized.split(/\s+/).filter(Boolean) : [];
+    if (!tokens.length) {
+      return typeof limit === "number" ? items.slice(0, limit) : items.slice();
+    }
+
+    var scored = [];
+    for (var i = 0; i < items.length; i++) {
+      var s = scorePaletteItem(items[i], tokens, normalized);
+      if (s >= 0) scored.push({ item: items[i], score: s, index: i });
+    }
+    scored.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.index - b.index;
+    });
+
+    var res = scored.map(function (entry) { return entry.item; });
+    return typeof limit === "number" ? res.slice(0, limit) : res;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function rootPrefix() {
     var body = document.body;
     if (body && body.getAttribute("data-root") !== null) {
@@ -64,6 +234,11 @@
     return '<svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><path fill="#FFC300" d="M0 64C0 28.7 28.7 0 64 0H224V128c0 17.7 14.3 32 32 32H384V288H216c-13.3 0-24 10.7-24 24s10.7 24 24 24H384V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zm384 64H256V0L384 128z"/></svg>';
   }
 
+  function shortcutLabel() {
+    var plat = (typeof navigator !== "undefined" && (navigator.platform || navigator.userAgent)) || "";
+    return /Mac|iPhone|iPad|iPod/i.test(plat) ? "⌘K" : "Ctrl K";
+  }
+
   function buildNav(prefix, toolId) {
     var groups = CATS.map(function (cat) {
       var links = TOOLS.filter(function (t) { return t.cat === cat; }).map(function (t) {
@@ -85,6 +260,9 @@
               '<summary class="nav-btn">Tools</summary>' +
               '<div class="nav-panel">' + groups + "</div>" +
             "</details>" +
+            '<button type="button" class="nav-btn nav-search-btn" id="rmkr-palette-open" aria-haspopup="dialog" aria-label="Search tools and games (' + shortcutLabel() + ')">' +
+              '<span>Search</span><kbd class="nav-kbd" aria-hidden="true">' + shortcutLabel() + '</kbd>' +
+            '</button>' +
             '<a class="nav-link" href="' + prefix + 'profile.html">Profile</a>' +
           "</nav>" +
         "</div>" +
@@ -128,6 +306,12 @@
     } catch (e) { /* private mode */ }
   }
 
+  function closeMenus() {
+    document.querySelectorAll(".nav-menu[open]").forEach(function (d) {
+      d.removeAttribute("open");
+    });
+  }
+
   function closeMenusOnClick() {
     document.addEventListener("click", function (e) {
       document.querySelectorAll(".nav-menu[open]").forEach(function (d) {
@@ -136,9 +320,208 @@
     });
   }
 
-  window.RMKR = {
+  function initPalette() {
+    var catalog = buildPaletteCatalog();
+    var backdrop = null;
+    var input = null;
+    var list = null;
+    var countEl = null;
+    var closeBtn = null;
+    var results = [];
+    var activeIndex = 0;
+    var lastFocused = null;
+
+    function ensureDom() {
+      if (backdrop) return;
+      backdrop = document.createElement("div");
+      backdrop.className = "palette-backdrop";
+      backdrop.id = "rmkr-palette";
+      backdrop.hidden = true;
+      backdrop.innerHTML =
+        '<div class="palette-dialog" role="dialog" aria-modal="true" aria-labelledby="rmkr-palette-title">' +
+          '<div class="palette-head">' +
+            '<h2 id="rmkr-palette-title" class="sr-only">Jump to tool, game, or page</h2>' +
+            '<input id="rmkr-palette-input" class="palette-input" type="search" ' +
+              'role="combobox" aria-autocomplete="list" aria-expanded="true" ' +
+              'aria-controls="rmkr-palette-list" aria-label="Search tools, games, and pages" ' +
+              'placeholder="Jump to any tool, game, or page..." autocomplete="off" spellcheck="false">' +
+            '<button type="button" class="btn btn-ghost palette-close" id="rmkr-palette-close" aria-label="Close search">Esc</button>' +
+          '</div>' +
+          '<div id="rmkr-palette-list" class="palette-list" role="listbox" aria-label="Search results"></div>' +
+          '<div class="palette-foot">' +
+            '<span id="rmkr-palette-count" aria-live="polite"></span>' +
+            '<span class="palette-hints" aria-hidden="true">↑↓ navigate · ↵ open · Esc close</span>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(backdrop);
+
+      input = document.getElementById("rmkr-palette-input");
+      list = document.getElementById("rmkr-palette-list");
+      countEl = document.getElementById("rmkr-palette-count");
+      closeBtn = document.getElementById("rmkr-palette-close");
+
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) closePalette();
+      });
+      closeBtn.addEventListener("click", closePalette);
+
+      input.addEventListener("input", function () {
+        activeIndex = 0;
+        renderList();
+      });
+
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (results.length) moveSelection((activeIndex + 1) % results.length);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (results.length) moveSelection((activeIndex - 1 + results.length) % results.length);
+        } else if (e.key === "Enter") {
+          if (results.length && results[activeIndex]) {
+            e.preventDefault();
+            navigateTo(results[activeIndex]);
+          }
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          closePalette();
+        }
+      });
+
+      backdrop.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closePalette();
+        } else if (e.key === "Tab") {
+          var focusables = [input, closeBtn].concat(
+            Array.prototype.slice.call(list.querySelectorAll("a.palette-item"))
+          );
+          if (!focusables.length) return;
+          var idx = focusables.indexOf(document.activeElement);
+          if (e.shiftKey && (idx <= 0)) {
+            e.preventDefault();
+            focusables[focusables.length - 1].focus();
+          } else if (!e.shiftKey && (idx === -1 || idx === focusables.length - 1)) {
+            e.preventDefault();
+            focusables[0].focus();
+          }
+        }
+      });
+    }
+
+    function navigateTo(item) {
+      var prefix = rootPrefix();
+      closePalette(true);
+      location.href = prefix + item.href;
+    }
+
+    function moveSelection(nextIdx) {
+      activeIndex = nextIdx;
+      var items = list.querySelectorAll(".palette-item");
+      for (var i = 0; i < items.length; i++) {
+        var isSel = i === activeIndex;
+        items[i].classList.toggle("is-active", isSel);
+        items[i].setAttribute("aria-selected", isSel ? "true" : "false");
+      }
+      var activeEl = items[activeIndex];
+      if (activeEl) {
+        input.setAttribute("aria-activedescendant", activeEl.id);
+        if (typeof activeEl.scrollIntoView === "function") {
+          activeEl.scrollIntoView({ block: "nearest" });
+        }
+      } else {
+        input.removeAttribute("aria-activedescendant");
+      }
+    }
+
+    function renderList() {
+      var prefix = rootPrefix();
+      var toolId = currentTool();
+      var query = input ? input.value : "";
+      results = searchPaletteItems(catalog, query);
+
+      if (!results.length) {
+        list.innerHTML = '<div class="palette-empty">No matching tools, games, or pages.</div>';
+        countEl.textContent = "0 results";
+        input.removeAttribute("aria-activedescendant");
+        return;
+      }
+
+      if (activeIndex >= results.length) activeIndex = 0;
+      list.innerHTML = results.map(function (item, idx) {
+        var optId = "rmkr-pal-opt-" + idx;
+        var isActive = idx === activeIndex;
+        var isCurrent = item.id === toolId;
+        var curBadge = isCurrent ? '<span class="palette-cur">Current</span>' : "";
+        return (
+          '<a class="palette-item' + (isActive ? " is-active" : "") + '" ' +
+            'id="' + optId + '" role="option" aria-selected="' + (isActive ? "true" : "false") + '" ' +
+            'href="' + escapeHtml(prefix + item.href) + '">' +
+            '<span class="palette-item-top">' +
+              '<span class="palette-item-name">' + escapeHtml(item.name) + "</span>" +
+              '<span class="palette-item-meta">' + curBadge +
+                '<span class="palette-cat">' + escapeHtml(item.cat) + "</span>" +
+              "</span>" +
+            "</span>" +
+            '<span class="palette-item-blurb">' + escapeHtml(item.blurb) + "</span>" +
+          "</a>"
+        );
+      }).join("");
+
+      countEl.textContent = results.length + (results.length === 1 ? " result" : " results");
+      input.setAttribute("aria-activedescendant", "rmkr-pal-opt-" + activeIndex);
+    }
+
+    function openPalette() {
+      closeMenus();
+      ensureDom();
+      lastFocused = document.activeElement;
+      backdrop.hidden = false;
+      document.body.classList.add("palette-open");
+      activeIndex = 0;
+      input.value = "";
+      renderList();
+      input.focus();
+    }
+
+    function closePalette(skipFocus) {
+      if (!backdrop || backdrop.hidden) return;
+      backdrop.hidden = true;
+      document.body.classList.remove("palette-open");
+      if (!skipFocus && lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+      lastFocused = null;
+    }
+
+    var trigger = document.getElementById("rmkr-palette-open");
+    if (trigger) {
+      trigger.addEventListener("click", openPalette);
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (backdrop && !backdrop.hidden) closePalette();
+        else openPalette();
+      } else if (e.key === "Escape") {
+        closeMenus();
+      }
+    });
+
+    if (root.RMKR) {
+      root.RMKR.openPalette = openPalette;
+      root.RMKR.closePalette = closePalette;
+    }
+  }
+
+  var api = {
     tools: TOOLS,
     cats: CATS,
+    games: GAMES,
+    sitePages: SITE_PAGES,
+    buildPaletteCatalog: buildPaletteCatalog,
+    searchPaletteItems: searchPaletteItems,
     rootPrefix: rootPrefix,
     currentTool: currentTool,
     copy: function (text) {
@@ -176,15 +559,25 @@
     }
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
+  if (typeof window !== "undefined") {
+    root.RMKR = api;
+  }
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = api;
+  }
+
+  if (typeof document !== "undefined") {
+    var onReady = function () {
       injectChrome();
       bumpLocalStat();
       closeMenusOnClick();
-    });
-  } else {
-    injectChrome();
-    bumpLocalStat();
-    closeMenusOnClick();
+      initPalette();
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", onReady);
+    } else {
+      onReady();
+    }
   }
-})();
+})(typeof window !== "undefined" ? window : globalThis);

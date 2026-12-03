@@ -148,7 +148,7 @@ node scripts/site-check.mjs
 
 ## Notes
 
-- Shared chrome lives in `assets/site.css` and `assets/site.js`.
+- Shared chrome and the `Ctrl/Cmd+K` Command Palette live in `assets/site.css` and `assets/site.js`.
 - Game pages put `class="game-page"` on `<body>`; `site.css` uses it for mobile tap handling (no double-tap zoom, no tap text selection, 44px tap targets).
 - Small libraries used by a few tools are vendored under `assets/vendor/`.
 - Existing tool URLs (`/md`, `/jwt`, `/transform`, and the rest) are unchanged.
