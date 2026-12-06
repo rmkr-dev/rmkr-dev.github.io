@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HMAC &amp; Webhook Lab | RMKR Toolkit</title>
+  <meta name="description" content="Generate and verify HMAC, GitHub, Stripe, and Slack webhook signatures locally using Web Crypto.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+  <style>
+    .hmac-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .hmac-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .hmac-secret-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+    .hmac-secret-wrap input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      background: var(--color-input);
+      color: var(--color-text);
+      border: 1px solid var(--color-line);
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+    }
+    .hmac-secret-wrap input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+    .hmac-ts-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+    .hmac-ts-wrap input {
+      flex: 1;
+      min-width: 0;
+    }
+    .hmac-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0.45rem 0 0.85rem;
+    }
+    .hmac-diag {
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.08);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin: 0.85rem 0;
+      font-size: 0.85rem;
+    }
+    .hmac-diag[hidden],
+    .hmac-ts-field[hidden] {
+      display: none;
+    }
+    .hmac-diag ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.2rem;
+    }
+    .hmac-verify-ok {
+      border-color: rgba(74, 222, 128, 0.5);
+    }
+    .hmac-verify-err {
+      border-color: rgba(248, 113, 113, 0.5);
+    }
+    .hmac-cards .tool-card {
+      min-height: 98px;
+      cursor: default;
+    }
+    .hmac-cards .tool-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .hmac-cards .tool-card p {
+      font-family: var(--mono);
+      word-break: break-all;
+    }
+    @media (max-width: 820px) {
+      .hmac-grid,
+      .hmac-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-root="../" data-tool="hmac">
+<main class="wrap page-main" id="main">
+  <h1 class="page-title">HMAC &amp; Webhook Lab</h1>
+  <p class="page-lead">Generate and verify HMAC, GitHub, Stripe, and Slack webhook signatures locally in your browser using Web Crypto. Secrets and payloads never leave this tab.</p>
+
+  <div class="hmac-grid">
+    <div class="card">
+      <div style="margin-bottom:0.85rem;">
+        <label for="preset">Webhook / Mode Preset</label>
+        <select id="preset">
+          <option value="github">GitHub (X-Hub-Signature-256)</option>
+          <option value="stripe">Stripe (Stripe-Signature)</option>
+          <option value="slack">Slack (X-Slack-Signature)</option>
+          <option value="generic">Generic HMAC</option>
+        </select>
+      </div>
+
+      <div class="hmac-row-3" id="genericOptions">
+        <div>
+          <label for="algo">Algorithm</label>
+          <select id="algo">
+            <option value="SHA-256">HMAC-SHA256</option>
+            <option value="SHA-512">HMAC-SHA512</option>
+            <option value="SHA-1">HMAC-SHA1</option>
+          </select>
+        </div>
+        <div>
+          <label for="format">Output Encoding</label>
+          <select id="format">
+            <option value="hex">hex (lowercase)</option>
+            <option value="hex-upper">HEX (uppercase)</option>
+            <option value="base64">base64</option>
+            <option value="base64url">base64url</option>
+          </select>
+        </div>
+        <div>
+          <label for="prefix">Signature Prefix</label>
+          <input id="prefix" type="text" placeholder="e.g. sha256=" spellcheck="false">
+        </div>
+      </div>
+
+      <div style="margin-bottom:0.85rem;">
+        <label for="secret">Signing Secret</label>
+        <div class="hmac-secret-wrap">
+          <input id="secret" type="password" autocomplete="off" spellcheck="false" placeholder="Paste signing secret…">
+          <button class="btn btn-ghost" type="button" id="toggleSecret" aria-pressed="false">Show</button>
+        </div>
+      </div>
+
+      <div class="hmac-ts-field" id="timestampWrap" hidden style="margin-bottom:0.85rem;">
+        <label for="timestamp">Unix Timestamp (seconds)</label>
+        <div class="hmac-ts-wrap">
+          <input id="timestamp" type="text" inputmode="numeric" spellcheck="false" placeholder="e.g. 1700000000">
+          <button class="btn btn-ghost" type="button" id="useNow">Now</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="received">Received Signature or Full Header (optional, for verification)</label>
+        <input id="received" type="text" spellcheck="false" placeholder="Paste signature or header line to verify…">
+      </div>
+    </div>
+
+    <div class="card">
+      <label for="payload">Raw Request Body / Payload</label>
+      <textarea id="payload" rows="11" spellcheck="false" placeholder='{"event":"deployment.created","id":"dep_123"}'></textarea>
+      <div class="hmac-meta-bar">
+        <span class="badge" id="payloadMeta">0 bytes · Line endings: None</span>
+        <div class="toolbar" style="margin:0;">
+          <button class="btn btn-ghost" type="button" id="toLf">CRLF → LF</button>
+          <button class="btn btn-ghost" type="button" id="trimTail">Trim trailing newline</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn btn-gold" type="button" id="run">Compute &amp; Verify</button>
+    <button class="btn btn-ghost" type="button" id="copyHeader">Copy Header</button>
+    <button class="btn btn-ghost" type="button" id="copySig">Copy Digest</button>
+    <button class="btn btn-ghost" type="button" id="copyCurl">Copy cURL</button>
+    <button class="btn btn-ghost" type="button" id="loadSample">Load Sample</button>
+    <button class="btn btn-ghost" type="button" id="clear">Clear</button>
+  </div>
+
+  <p class="status" id="status" role="status"></p>
+
+  <div class="hmac-diag" id="diagBox" hidden>
+    <strong>Verification Diagnostics</strong>
+    <ul id="diagList"></ul>
+  </div>
+
+  <div class="tool-grid hmac-cards" id="cards"></div>
+
+  <div style="margin-top:1rem;">
+    <label for="output">Canonical Signing Input &amp; Header Details</label>
+    <pre class="out" id="output">Enter a signing secret and payload to compute the HMAC signature.</pre>
+  </div>
+</main>
+<script src="hmac-lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -35,6 +35,7 @@ Skillbook and Promptbook load JSON over `fetch`, so use a local server (opening 
 - **PEM / SSH Viewer**
 - **CIDR Calculator** — IPv4 network, broadcast, mask, host range
 - **Azure Resource ID** — parse ARM IDs into subscription, RG, type, name
+- **HMAC & Webhook Lab** — sign and verify HMAC, GitHub, Stripe, and Slack webhooks locally
 
 ### Time
 
