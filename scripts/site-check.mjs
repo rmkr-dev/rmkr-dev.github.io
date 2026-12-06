@@ -314,6 +314,13 @@ try {
   fail(`azure-id-lib tests: ${e.message}`);
 }
 
+const { runHmacTests } = await import("./hmac-lib.test.mjs");
+try {
+  await runHmacTests();
+} catch (e) {
+  fail(`hmac-lib tests: ${e.message}`);
+}
+
 if (warnings.length) {
   console.log("Warnings:");
   for (const w of warnings) console.log("  - " + w);
